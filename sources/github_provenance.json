@@ -1,0 +1,37 @@
+[
+  {
+    "path": "sources/repository/app/services/ai_adjustment_service.rb",
+    "repository": "TiagosailE/Runify",
+    "commit": "8d312c61be03890d571b0afefbf01c7e08863f34",
+    "git_blob_sha": "df9a6e3d9f7493018cf55995bf63d60b4906fe54",
+    "url": "https://github.com/TiagosailE/Runify/blob/8d312c61be03890d571b0afefbf01c7e08863f34/app/services/ai_adjustment_service.rb"
+  },
+  {
+    "path": "sources/repository/app/services/xp_service.rb",
+    "repository": "TiagosailE/Runify",
+    "commit": "8d312c61be03890d571b0afefbf01c7e08863f34",
+    "git_blob_sha": "c66cfdb247204ce4360ef6c9fd27f920c1e538ce",
+    "url": "https://github.com/TiagosailE/Runify/blob/8d312c61be03890d571b0afefbf01c7e08863f34/app/services/xp_service.rb"
+  },
+  {
+    "path": "sources/repository/app/models/squad_member.rb",
+    "repository": "TiagosailE/Runify",
+    "commit": "8d312c61be03890d571b0afefbf01c7e08863f34",
+    "git_blob_sha": "40b4ed1a14a67cd89a28e6d244398a6a463b1d9d",
+    "url": "https://github.com/TiagosailE/Runify/blob/8d312c61be03890d571b0afefbf01c7e08863f34/app/models/squad_member.rb"
+  },
+  {
+    "path": "sources/repository/app/models/squad.rb",
+    "repository": "TiagosailE/Runify",
+    "commit": "8d312c61be03890d571b0afefbf01c7e08863f34",
+    "git_blob_sha": "f04d80f9c29fa872e6d3c3629a895c0c76c6f056",
+    "url": "https://github.com/TiagosailE/Runify/blob/8d312c61be03890d571b0afefbf01c7e08863f34/app/models/squad.rb"
+  },
+  {
+    "path": "sources/historical/tg1_ai_adjustment_service.rb",
+    "repository": "TiagosailE/Runify",
+    "commit": "9b7ad2f2fbaecad473df809b5aa762ed20fe25e8",
+    "git_blob_sha": "5f6cc6febb10a78a69c4336bb6fd9734e721674a",
+    "url": "https://github.com/TiagosailE/Runify/blob/9b7ad2f2fbaecad473df809b5aa762ed20fe25e8/app/services/ai_adjustment_service.rb"
+  }
+]

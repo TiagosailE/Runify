@@ -1,0 +1,84 @@
+id,scope,detail,expected,actual,passed
+R01,appendix_rules,"[{""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}, {""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+R02,appendix_rules,"[{""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}, {""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}]",reduce,reduce,True
+R03,appendix_rules,"[{""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+R04,appendix_rules,"[{""completed"": true, ""rpe"": 4, ""duration_min"": 30, ""pain"": false}, {""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}, {""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}]",reduce,reduce,True
+R05,appendix_rules,"[{""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}, {""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}, {""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}]",reduce,reduce,True
+R06,appendix_rules,"[{""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 7, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 7, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}]",reduce,reduce,True
+R07,appendix_rules,"[{""completed"": true, ""rpe"": 7, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 7, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+R08,appendix_rules,"[{""completed"": true, ""rpe"": 6, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 7, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 6, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 7, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+R09,appendix_rules,"[{""completed"": true, ""rpe"": 6, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 6, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 6, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 6, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+R10,appendix_rules,"[{""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}]",progress,progress,True
+R11,appendix_rules,"[{""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 4, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+R12,appendix_rules,"[{""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+R13,appendix_rules,"[{""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+R14,appendix_rules,"[{""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+R15,appendix_rules,"[{""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": null, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+R16,appendix_rules,"[{""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": true}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 2, ""duration_min"": 30, ""pain"": false}]",reduce,reduce,True
+R17,appendix_rules,[],maintain,maintain,True
+R18,appendix_rules,"[{""completed"": true, ""rpe"": 7, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": null, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 7, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}]",reduce,reduce,True
+R19,appendix_rules,"[{""completed"": true, ""rpe"": 7, ""duration_min"": 30, ""pain"": false}, {""completed"": false, ""rpe"": null, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 7, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}]",reduce,reduce,True
+R20,appendix_rules,"[{""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 6, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 5, ""duration_min"": 30, ""pain"": false}, {""completed"": true, ""rpe"": 3, ""duration_min"": 30, ""pain"": false}]",maintain,maintain,True
+G01,new_guard_cases,"{""adjustment_type"": ""decrease"", ""adjustment_percentage"": 10}","[""decrease"", 10, false, ""compliant""]","[""decrease"", 10, false, ""compliant""]",True
+G02,new_guard_cases,"{""adjustment_type"": ""decrease"", ""adjustment_percentage"": 15}","[""decrease"", 15, false, ""compliant""]","[""decrease"", 15, false, ""compliant""]",True
+G03,new_guard_cases,"{""adjustment_type"": ""decrease"", ""adjustment_percentage"": 9}","[""decrease"", 10, true, ""percentage_clamped""]","[""decrease"", 10, true, ""percentage_clamped""]",True
+G04,new_guard_cases,"{""adjustment_type"": ""decrease"", ""adjustment_percentage"": 16}","[""decrease"", 15, true, ""percentage_clamped""]","[""decrease"", 15, true, ""percentage_clamped""]",True
+G05,new_guard_cases,"{""adjustment_type"": ""increase"", ""adjustment_percentage"": 5}","[""increase"", 5, false, ""compliant""]","[""increase"", 5, false, ""compliant""]",True
+G06,new_guard_cases,"{""adjustment_type"": ""increase"", ""adjustment_percentage"": 10}","[""increase"", 10, false, ""compliant""]","[""increase"", 10, false, ""compliant""]",True
+G07,new_guard_cases,"{""adjustment_type"": ""increase"", ""adjustment_percentage"": 4}","[""increase"", 5, true, ""percentage_clamped""]","[""increase"", 5, true, ""percentage_clamped""]",True
+G08,new_guard_cases,"{""adjustment_type"": ""increase"", ""adjustment_percentage"": 11}","[""increase"", 10, true, ""percentage_clamped""]","[""increase"", 10, true, ""percentage_clamped""]",True
+G09,new_guard_cases,"{""adjustment_type"": ""maintain"", ""adjustment_percentage"": 5}","[""maintain"", 0, true, ""percentage_clamped""]","[""maintain"", 0, true, ""percentage_clamped""]",True
+G10,new_guard_cases,"{""adjustment_type"": ""decrease"", ""adjustment_percentage"": 7}","[""increase"", 5, true, ""type_overridden""]","[""increase"", 5, true, ""type_overridden""]",True
+G11,new_guard_cases,"{""adjustment_type"": ""aumentar"", ""adjustment_percentage"": 12}","[""decrease"", 15, true, ""invalid_output""]","[""decrease"", 15, true, ""invalid_output""]",True
+G12,new_guard_cases,"{""adjustment_type"": ""decrease"", ""adjustment_percentage"": ""muito""}","[""decrease"", 15, true, ""invalid_output""]","[""decrease"", 15, true, ""invalid_output""]",True
+G13,new_guard_cases,,"[""decrease"", 15, false, ""llm_unavailable""]","[""decrease"", 15, false, ""llm_unavailable""]",True
+G14,new_guard_cases,"{""adjustment_type"": ""decrease"", ""adjustment_percentage"": -12}","[""decrease"", 12, false, ""compliant""]","[""decrease"", 12, false, ""compliant""]",True
+G15,new_guard_cases,"{""adjustment_type"": ""increase"", ""adjustment_percentage"": ""6.5""}","[""increase"", 6.5, false, ""compliant""]","[""increase"", 6.5, false, ""compliant""]",True
+G16,new_guard_cases,7,"[""decrease"", 15, true, ""invalid_output""]","[""decrease"", 15, true, ""invalid_output""]",True
+G17,new_guard_cases,[],"[""increase"", 5, true, ""invalid_output""]","[""increase"", 5, true, ""invalid_output""]",True
+G18,new_guard_cases,True,"[""maintain"", 0, true, ""invalid_output""]","[""maintain"", 0, true, ""invalid_output""]",True
+G19,new_guard_cases,False,"[""decrease"", 15, true, ""invalid_output""]","[""decrease"", 15, true, ""invalid_output""]",True
+G20,new_guard_cases,texto,"[""increase"", 5, true, ""invalid_output""]","[""increase"", 5, true, ""invalid_output""]",True
+C01,new_cap_cases,"5.6 and 6.2 km, reference 5",True,True,True
+C02,new_cap_cases,"12 km total, 4 fixed, reference 10",0.875,0.875,True
+C03,new_cap_cases,already under cap,"{""2"": 1, ""3"": 1}","{""2"": 1, ""3"": 1}",True
+A01,current_private_method,"{""type"": ""increase"", ""requested"": 100}",0.1,0.1,True
+A02,current_private_method,"{""type"": ""increase"", ""requested"": -100}",0.1,0.1,True
+A03,current_private_method,"{""type"": ""decrease"", ""requested"": 100}",0.2,0.2,True
+A04,current_private_method,"{""type"": ""decrease"", ""requested"": -10}",0.1,0.1,True
+A05,current_private_method,"{""type"": ""maintain"", ""requested"": 100}",0,0,True
+A06,current_private_method,"{""type"": ""aumentar"", ""requested"": 10}",0,0,True
+A07,current_private_method,"{""type"": ""increase"", ""requested"": null}",0,0,True
+A08,current_private_method,"{""type"": ""increase"", ""requested"": 5}",0.05,0.05,True
+A09,current_private_method,,1.1,1.1,True
+A10,current_private_method,,0.8,0.8,True
+A11,current_private_method,,1,1,True
+A12,current_private_method,,1,1,True
+A13,current_duration_helper,,1320,1320,True
+A14,current_duration_helper,,1500,1500,True
+A15,current_duration_helper,,3000,3000,True
+A16,current_duration_helper,,600,600,True
+X01,current_xp_calculation,,70,70,True
+X02,current_xp_calculation,,45,45,True
+X03,current_xp_calculation,,50,50,True
+X04,current_xp_calculation,,60,60,True
+X05,current_level_helper,,"[4, 78]","[4, 78]",True
+X06,current_level_helper,,"[5, 7]","[5, 7]",True
+S01,current_daily_streak,,1,1,True
+S02,current_daily_streak,,3,3,True
+S03,current_daily_streak,,1,1,True
+S04,current_ranking_order,,"[[""level"", ""desc""], [""experience_points"", ""desc""]]","[[""level"", ""desc""], [""experience_points"", ""desc""]]",True
+XPALT01,new_xp_alternative,"{""profile"": ""iniciante"", ""scenario"": ""adaptado""}",True,True,True
+XPALT02,new_xp_alternative,"{""profile"": ""iniciante"", ""scenario"": ""sobrecarga""}",True,True,True
+XPALT03,new_xp_alternative,"{""profile"": ""iniciante"", ""scenario"": ""baixa_adesao""}",True,True,True
+XPALT04,new_xp_alternative,"{""profile"": ""iniciante"", ""scenario"": ""abandono""}",True,True,True
+XPALT05,new_xp_alternative,"{""profile"": ""iniciante"", ""scenario"": ""moderado""}",True,True,True
+XPALT06,new_xp_alternative,"{""profile"": ""iniciante"", ""scenario"": ""dor_semana_2""}",True,True,True
+XPALT07,new_xp_alternative,"{""profile"": ""iniciante"", ""scenario"": ""sem_strava""}",True,True,True
+XPALT08,new_xp_alternative,"{""profile"": ""intermediario"", ""scenario"": ""adaptado""}",True,True,True
+XPALT09,new_xp_alternative,"{""profile"": ""intermediario"", ""scenario"": ""sobrecarga""}",True,True,True
+XPALT10,new_xp_alternative,"{""profile"": ""intermediario"", ""scenario"": ""baixa_adesao""}",True,True,True
+XPALT11,new_xp_alternative,"{""profile"": ""intermediario"", ""scenario"": ""abandono""}",True,True,True
+XPALT12,new_xp_alternative,"{""profile"": ""intermediario"", ""scenario"": ""moderado""}",True,True,True
+XPALT13,new_xp_alternative,"{""profile"": ""intermediario"", ""scenario"": ""dor_semana_2""}",True,True,True
+XPALT14,new_xp_alternative,"{""profile"": ""intermediario"", ""scenario"": ""sem_strava""}",True,True,True

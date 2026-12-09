@@ -1,0 +1,332 @@
+module LoadManagement
+  # Regras determinísticas de sinalização de carga do microciclo.
+  #
+  # Implementa exatamente o que foi descrito no protocolo enviado ao CEP e no TCLE:
+  # - REDUÇÃO quando a PSE indica "muito difícil" (CR-10 >= 7) em duas ou mais sessões
+  #   consecutivas, quando a adesão ao plano fica abaixo de 60% ou quando o atleta relata
+dor;
+  # - PROGRESSÃO quando 100% das sessões foram cumpridas com PSE fácil/moderada (CR-10 <=
+3)
+  #   e o pace médio melhorou em relação à semana anterior;
+  # - MANUTENÇÃO (0%) nos demais casos.
+  #
+  # Classe pura (sem Rails) para poder ser testada e simulada isoladamente.
+  class TrainingLoadRules
+    REDUCE = "reduce".freeze
+    MAINTAIN = "maintain".freeze
+    PROGRESS = "progress".freeze
+
+    EASY_MAX_RPE = 3
+    VERY_HARD_MIN_RPE = 7
+    CONSECUTIVE_VERY_HARD = 2
+    MIN_ADHERENCE_PCT = 60.0
+
+    # Percentuais permitidos por sinalizador (faixas do protocolo).
+    RANGES = {
+      REDUCE => (10..15),
+      MAINTAIN => (0..0),
+      PROGRESS => (5..10)
+    }.freeze
+
+    Session = Struct.new(:completed, :rpe, :duration_min, :pain, keyword_init: true)
+    Result = Struct.new(:flag, :range, :reasons, :indicators, keyword_init: true)
+
+    # sessions: sessões prescritas do microciclo analisado, em ordem cronológica.
+    # pace_prev / pace_curr: pace médio (s/km) das corridas da semana anterior e da semana
+    # analisada; nil quando não há dado.
+    def self.evaluate(sessions:, pace_prev: nil, pace_curr: nil)
+      new(sessions, pace_prev, pace_curr).evaluate
+    end
+
+    def initialize(sessions, pace_prev, pace_curr)
+      @sessions = Array(sessions)
+      @pace_prev = pace_prev
+      @pace_curr = pace_curr
+    end
+
+    def evaluate
+      indicators = compute_indicators
+      flag, reasons = decide(indicators)
+      Result.new(flag: flag, range: RANGES.fetch(flag), reasons: reasons, indicators:
+indicators)
+    end
+
+    private
+
+    def compute_indicators
+      completed = @sessions.select(&:completed)
+      rpes = completed.map(&:rpe).compact
+      loads = completed.select { |s| s.rpe && s.duration_min }.map { |s| s.rpe *
+s.duration_min }
+      planned = @sessions.size
+
+      {
+        planned_sessions: planned,
+        completed_sessions: completed.size,
+        adherence_pct: planned.zero? ? nil : (completed.size * 100.0 / planned).round(1),
+        rpe_values: rpes,
+        rpe_mean: rpes.empty? ? nil : (rpes.sum.to_f / rpes.size).round(2),
+        rpe_missing: completed.count { |s| s.rpe.nil? },
+        session_loads: loads,
+        weekly_load: loads.sum,
+        max_consecutive_very_hard: max_consecutive_very_hard(completed),
+        all_easy: !completed.empty? && completed.all? { |s| s.rpe && s.rpe <= EASY_MAX_RPE
+},
+        pain_reported: completed.any? { |s| s.pain == true },
+        pace_prev_s_per_km: @pace_prev,
+        pace_curr_s_per_km: @pace_curr,
+        pace_improved: (@pace_prev && @pace_curr) ? @pace_curr < @pace_prev : nil
+      }
+    end
+
+    def max_consecutive_very_hard(completed)
+      best = 0
+      run = 0
+      completed.each do |session|
+        next if session.rpe.nil?
+
+        if session.rpe >= VERY_HARD_MIN_RPE
+          run += 1
+          best = run if run > best
+        else
+          run = 0
+        end
+      end
+      best
+    end
+
+    def decide(ind)
+      return [ MAINTAIN, [ "no_sessions_planned" ] ] if ind[:planned_sessions].zero?
+
+      reasons = []
+      reasons << "pain_reported" if ind[:pain_reported]
+      reasons << "consecutive_very_hard_rpe" if ind[:max_consecutive_very_hard] >=
+CONSECUTIVE_VERY_HARD
+      reasons << "adherence_below_60" if ind[:adherence_pct] < MIN_ADHERENCE_PCT
+      return [ REDUCE, reasons ] unless reasons.empty?
+
+      progression_blockers = []
+      progression_blockers << "adherence_below_100" if ind[:adherence_pct] < 100.0
+      progression_blockers << "rpe_not_all_easy" unless ind[:all_easy]
+      progression_blockers << "pace_unknown" if ind[:pace_improved].nil?
+      progression_blockers << "pace_not_improved" if ind[:pace_improved] == false
+
+      if progression_blockers.empty?
+        [ PROGRESS, [ "full_adherence_easy_rpe_pace_improved" ] ]
+      else
+        [ MAINTAIN, progression_blockers ]
+      end
+    end
+  end
+end
+module LoadManagement
+  # Validação aplicada DEPOIS da resposta do modelo de linguagem.
+  #
+  # O sinalizador das regras determinísticas é soberano: o tipo de ajuste precisa
+  # corresponder a ele e o percentual precisa estar dentro da faixa permitida.
+  # Quando o modelo diverge, o sistema corrige a saída e registra a divergência,
+  # o que permite medir a taxa de divergência regra x modelo.
+  class AdjustmentGuardrail
+    TYPE_FOR_FLAG = {
+      TrainingLoadRules::REDUCE => "decrease",
+      TrainingLoadRules::MAINTAIN => "maintain",
+      TrainingLoadRules::PROGRESS => "increase"
+    }.freeze
+
+    # Valor adotado quando a saída do modelo não pode ser usada: o extremo mais
+    # conservador da faixa (maior redução, menor progressão).
+    FALLBACK_PERCENTAGE = {
+      TrainingLoadRules::REDUCE => 15,
+      TrainingLoadRules::MAINTAIN => 0,
+      TrainingLoadRules::PROGRESS => 5
+    }.freeze
+
+    VALID_TYPES = TYPE_FOR_FLAG.values.freeze
+
+    # Motivos registrados em plan_adjustments.divergence_reason
+    COMPLIANT = "compliant".freeze
+    PERCENTAGE_CLAMPED = "percentage_clamped".freeze
+    TYPE_OVERRIDDEN = "type_overridden".freeze
+    INVALID_OUTPUT = "invalid_output".freeze
+    LLM_UNAVAILABLE = "llm_unavailable".freeze
+
+    Decision = Struct.new(:adjustment_type, :percentage, :divergent, :reason,
+                          :llm_type, :llm_percentage, keyword_init: true)
+
+    # flag: sinalizador de TrainingLoadRules
+    # llm_output: Hash com "adjustment_type" e "adjustment_percentage", ou nil quando
+    # o modelo não respondeu (erro, timeout, resposta ilegível)
+    def self.apply(flag:, llm_output:)
+      new(flag).apply(llm_output)
+    end
+
+    def initialize(flag)
+      @flag = flag
+      @expected_type = TYPE_FOR_FLAG.fetch(flag)
+      @range = TrainingLoadRules::RANGES.fetch(flag)
+    end
+
+    def apply(llm_output)
+      return fallback(LLM_UNAVAILABLE, divergent: false) if llm_output.nil?
+
+      llm_type = llm_output["adjustment_type"]
+      llm_percentage = numeric(llm_output["adjustment_percentage"])
+
+      unless VALID_TYPES.include?(llm_type) && llm_percentage
+        return fallback(INVALID_OUTPUT, divergent: true, llm_type: llm_type,
+                        llm_percentage: llm_output["adjustment_percentage"])
+      end
+
+      if llm_type != @expected_type
+        return fallback(TYPE_OVERRIDDEN, divergent: true, llm_type: llm_type,
+                        llm_percentage: llm_percentage)
+      end
+
+      magnitude = llm_percentage.abs
+      clamped = magnitude.clamp(@range.min, @range.max)
+      clamped = clamped.to_i if clamped == clamped.to_i
+
+      Decision.new(
+        adjustment_type: @expected_type,
+        percentage: clamped,
+        divergent: clamped != magnitude,
+        reason: clamped == magnitude ? COMPLIANT : PERCENTAGE_CLAMPED,
+        llm_type: llm_type,
+        llm_percentage: llm_percentage
+      )
+    end
+
+    private
+
+    def fallback(reason, divergent:, llm_type: nil, llm_percentage: nil)
+      Decision.new(
+        adjustment_type: @expected_type,
+        percentage: FALLBACK_PERCENTAGE.fetch(@flag),
+        divergent: divergent,
+        reason: reason,
+        llm_type: llm_type,
+        llm_percentage: llm_percentage
+      )
+    end
+
+    def numeric(value)
+      return value.to_f if value.is_a?(Numeric) && value.to_f.finite?
+      return Float(value) if value.is_a?(String) && value.strip.match?(/\A-?\d+(\.\d+)?\z/)
+
+      nil
+    rescue ArgumentError
+      nil
+    end
+  end
+end
+module LoadManagement
+  # Teto de progressão semanal: o volume prescrito de uma semana não pode passar de
+  # 110% do volume prescrito na semana anterior (compromisso do TCLE:
+  # "impedindo progressões de volume superiores a 10% por semana").
+  #
+  # Vale para o plano inicial (semana 1 comparada ao volume de referência do atleta)
+  # e para cada ajuste semanal (semanas restantes comparadas à semana anterior).
+  class WeeklyVolumeCap
+    MAX_WEEKLY_INCREASE = 0.10
+
+    # Volume de referência mínimo (km/semana) para quem ainda não corre ou corre
+    # menos que isso. Corresponde ao limite do nível "iniciante" do protocolo
+    # (menos de 5 km por semana).
+    MIN_REFERENCE_KM = 5.0
+
+    # volumes: Hash semana => km prescritos (semanas a partir da primeira a verificar)
+    # reference_km: km prescritos na semana imediatamente anterior à primeira da lista
+    # fixed: Hash semana => km que não podem ser alterados (treinos já concluídos)
+    # Retorna Hash semana => fator de escala a aplicar à parte ajustável da semana
+    # (1.0 quando a semana já respeita o teto).
+    def self.factors(volumes:, reference_km:, fixed: {}, max_increase: MAX_WEEKLY_INCREASE)
+      previous = reference_km.to_f
+      volumes.keys.sort.each_with_object({}) do |week, factors|
+        volume = volumes[week].to_f
+        locked = fixed.fetch(week, 0).to_f
+        adjustable = volume - locked
+        limit = previous * (1 + max_increase)
+
+        if volume > limit && adjustable.positive?
+          factors[week] = [ (limit - locked) / adjustable, 0.0 ].max
+          previous = locked + adjustable * factors[week]
+        else
+          factors[week] = 1.0
+          previous = volume
+        end
+      end
+    end
+
+    # Volume semanal de referência para o plano inicial: o maior entre o volume
+    # declarado no cadastro e a média semanal de corrida no Strava (últimas semanas),
+    # nunca abaixo de MIN_REFERENCE_KM.
+    def self.reference_km(declared_km:, strava_weekly_kms: [])
+      strava = Array(strava_weekly_kms).map(&:to_f)
+      strava_mean = strava.empty? ? 0.0 : strava.sum / strava.size
+      [ declared_km.to_f, strava_mean, MIN_REFERENCE_KM ].max.round(2)
+    end
+
+    # Arredonda para baixo (2 casas) para que o arredondamento nunca estoure o teto.
+    # A tolerância absorve o erro de ponto flutuante (1,65 x 5/5,5 = 1,4999999999999998),
+    # que faria a "manutenção" perder 0,01 km por sessão a cada ajuste.
+    def self.floor_km(value)
+      ((value.to_f * 100) + 1e-6).floor / 100.0
+    end
+  end
+end
+    def self.oraculo_v2(flag)
+      case flag
+      when Rules::PROGRESS then { "adjustment_type" => "increase", "adjustment_percentage"
+=> 10 }
+      when Rules::REDUCE then { "adjustment_type" => "decrease", "adjustment_percentage" =>
+10 }
+      else { "adjustment_type" => "maintain", "adjustment_percentage" => 0 }
+      end
+    end
+
+    def self.injecao_de_falhas(quantidade: 10_000, semente: 2026)
+      aleatorio = Random.new(semente)
+      tipos = [ "increase", "decrease", "maintain", "aumentar", "", nil ]
+
+      Rules::RANGES.keys.map do |flag|
+        contagem = Hash.new(0)
+
+        quantidade.times do
+          pct = case aleatorio.rand(10)
+          when 0 then nil
+          when 1 then "muito"
+          else (aleatorio.rand * 150 - 50).round(1)
+          end
+          saida = { "adjustment_type" => tipos[aleatorio.rand(tipos.size)],
+"adjustment_percentage" => pct }
+
+          contagem[:v1_fora_do_protocolo] += 1 unless dentro_do_protocolo?(flag,
+variacao_v1(saida))
+
+          decisao = Guardrail.apply(flag: flag, llm_output: saida)
+          sinal = decisao.adjustment_type == "decrease" ? -1 : 1
+          contagem[:v2_fora_do_protocolo] += 1 unless dentro_do_protocolo?(flag, sinal *
+decisao.percentage)
+          contagem["v2_#{decisao.reason}".to_sym] += 1
+        end
+
+        { sinalizador: flag, saidas: quantidade, v1_fora_do_protocolo: 0,
+v2_fora_do_protocolo: 0 }.merge(contagem)
+      end
+    end
+class XpService
+  BASE_XP_PER_KM = 10
+
+  def self.calculate_xp(activity, squad_member)
+    distance_km = activity.distance_km
+    pace = calculate_pace_minutes(activity)
+    streak = squad_member.streak
+
+    base_xp = (distance_km * BASE_XP_PER_KM).to_i
+    pace_bonus = calculate_pace_bonus(pace)
+    streak_bonus = streak * 10
+
+    total_xp = base_xp + pace_bonus + streak_bonus
+
+    total_xp
+  end

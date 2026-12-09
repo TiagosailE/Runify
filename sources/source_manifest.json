@@ -1,0 +1,52 @@
+{
+  "pdf": "TG_Runify_corrigido(1).pdf",
+  "pdf_sha256": "f5e97f3cec03ec8c4a9a99a1732a967c6ce2a008b3f527f8d3ecc0fe303ed1ef",
+  "appendix_source_pages": [
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+  ],
+  "logic_changes": false,
+  "pdf_extraction_normalizations": [
+    {
+      "kind": "rejoin_wrapped_comment",
+      "previous": "  #   consecutivas, quando a adesão ao plano fica abaixo de 60% ou quando o atleta relata",
+      "continuation": "dor;"
+    },
+    {
+      "kind": "rejoin_wrapped_comment",
+      "previous": "  # - PROGRESSÃO quando 100% das sessões foram cumpridas com PSE fácil/moderada (CR-10 <=",
+      "continuation": "3)"
+    },
+    {
+      "kind": "rejoin_wrapped_hash_rocket",
+      "previous": "      when Rules::PROGRESS then { \"adjustment_type\" => \"increase\", \"adjustment_percentage\"",
+      "continuation": "=> 10 }"
+    }
+  ],
+  "files": [
+    {
+      "path": "sources/appendix/training_load_rules.rb",
+      "sha256": "aeba6c53ed549e4ad3b61307381aae4c3707386e5778c137385dbbdafe8885fc"
+    },
+    {
+      "path": "sources/appendix/adjustment_guardrail.rb",
+      "sha256": "e55486b54eefa0eb67d4cffad7adf1e107234849c672bbaf74fc66aed1816282"
+    },
+    {
+      "path": "sources/appendix/weekly_volume_cap.rb",
+      "sha256": "18ab150b2d2e7f500149420dcc00f008fd6d5f3b2017ad2c485a62d320eceb42"
+    },
+    {
+      "path": "sources/appendix/simulacao_excerpt.rb",
+      "sha256": "a44f6d6e4bf699bbbe251af1543664668762644b6cb5173fc57074ebcebb82dd"
+    }
+  ],
+  "remote_repository": "TiagosailE/Runify",
+  "remote_commit": "8d312c61be03890d571b0afefbf01c7e08863f34",
+  "claimed_commit": "a465de0",
+  "claimed_commit_found": false
+}

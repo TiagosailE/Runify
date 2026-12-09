@@ -1,0 +1,52 @@
+{
+  "nativo": "ruby 3.3.3 (2024-06-12 revision f1c7b6f435) [x86_64-linux]",
+  "wasi": "ruby 3.3.3 (2024-06-12 revision f1c7b6f435) [wasm32-wasi]",
+  "metadados_nativos": {
+    "finished_utc": "2026-12-09T11:29:36Z",
+    "runner": "run_native.rb",
+    "seed": 2026
+  },
+  "metadados_wasi": {
+    "started_utc": "2026-12-09T11:29:14.686Z",
+    "finished_utc": "2026-12-09T11:29:17.465Z",
+    "node_version": "v24.22.3",
+    "runner": "run_wasm.mjs",
+    "seed": 2026
+  },
+  "campos_identicos": [
+    "cases",
+    "fault_cases",
+    "weekly_cases",
+    "table_comparison",
+    "table02",
+    "weekly_fixtures",
+    "random_weekly_cases",
+    "random_weekly_fixtures",
+    "weekly_summary",
+    "extra_findings",
+    "boundary_summary",
+    "summary",
+    "v1_weekly_cases",
+    "v1_weekly_calls",
+    "xp_sensitivity",
+    "xp_alternative_checks",
+    "current_summary",
+    "xp_daily"
+  ],
+  "comparacao_original": [
+    "weekly_cases",
+    "v1_weekly_cases",
+    "fault_cases",
+    "xp_sensitivity",
+    "table02"
+  ],
+  "resumo": {
+    "contract_cases": 83,
+    "passed": 83,
+    "failed": 0,
+    "fault_responses": 30000,
+    "fault_out_of_range": 0,
+    "table02_cells_matched": 21,
+    "table02_cells_checked": 21
+  }
+}
