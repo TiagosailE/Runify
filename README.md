@@ -7,7 +7,6 @@ condicionamento em algo social, com grupos (Pacers), ranking, XP e conquistas.
 Projeto de Trabalho de Conclusão de Graduação, em uso real com participantes
 para coleta de dados.
 
-**Produção:** <https://runify.onrender.com>
 
 <p align="center">
   <img src="docs/screenshots/03-dashboard.png" alt="Tela inicial" width="22%">
